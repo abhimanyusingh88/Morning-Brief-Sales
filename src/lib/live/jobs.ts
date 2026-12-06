@@ -7,6 +7,7 @@ import { hash, publishReports } from './reports';
 import { sendMorningBrief } from './email';
 import { capturePanels } from './snapshots';
 import { prepareEtf } from './etf';
+import { prepareIv } from './hedge';
 export type Job = {
   id: string;
   kind: 'market' | 'news' | 'publish';
@@ -250,5 +251,7 @@ export async function refresh(
     await prepareEtf(db, { modelMs: Math.min(45000, deadline - Date.now() - 15000) }).catch(() =>
       console.warn('[etf] prepare_failed'),
     );
+  // Seven-day ATM implied volatility for held stocks, from public option prices (at most hourly).
+  if (deadline - Date.now() > 20000) await prepareIv(db).catch(() => console.warn('[iv] prepare_failed'));
   return { completed, failed };
 }

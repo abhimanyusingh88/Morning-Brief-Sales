@@ -47,6 +47,8 @@ export const ALLOWED_HOSTS = new Set([
   // Leveraged ETF issuers: daily shares outstanding and NAV files.
   'accounts.profunds.com',
   'www.direxion.com',
+  // Option chains (delayed) for computing seven-day at-the-money implied volatility.
+  'api.nasdaq.com',
 ]);
 export function sourceUrl(raw: string): URL {
   const u = new URL(raw);
